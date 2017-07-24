@@ -10,6 +10,7 @@ App Walkthrough (First Draft)
 8. Note played is displayed on the user screen.
 9. When stop button is clicked, the data is cleared and the app is reset
    to identify the next note played through the mic.
+
 10.When start button is clicked again, the process starts again (5-9)
 
 
