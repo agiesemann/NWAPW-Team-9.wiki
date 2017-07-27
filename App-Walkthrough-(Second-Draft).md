@@ -7,4 +7,5 @@
 7. The audio is identified by matching or closely matching the nearest note frequency. 
 8. The identified played note name is displayed onscreen as well as a message saying if the user correctly played the prompted note. 
 9. The reset button clears the screen and saved input.
+
 10.The start button can then be clicked again and a randomly selected note prompt is displayed and audio starts recording again. 
