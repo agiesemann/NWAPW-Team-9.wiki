@@ -30,6 +30,8 @@ To initialize the splash screen, the SplashScreenMain class is called from the m
 Images are imported by placing the images directly in the BGA project folder. 
 ### Displaying images
 Images are displayed by assigned them to an ImageIcon object which is part of the javax.swing package. The image object is then assigned to a label and then displayed on a panel. 
+
+     ImageIcon icon = new ImageIcon("fret.jpg");
 ### Generating random images
 Image prompts are randomly displayed by placing all possible images within an ImageIcon array. java.util.Random is then used to select a random image to display. 
 
