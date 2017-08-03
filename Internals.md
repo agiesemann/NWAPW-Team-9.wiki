@@ -71,7 +71,21 @@ The mixer buttons are created differently because they must be generated to corr
 		}
 		// add mixer buttons to frame
 		frame.getContentPane().add(BorderLayout.WEST, center);
-Using data collected from 
+The button array calls information from the SoundRecordingUtil class to determine the amount of mixers an operating system has and their respective names. The ActionListener for the button array overrides the method declaration in a supertype. It determines the button source and then passes this value over to any other methods called within the listener. 
+
+    /**
+     * Get mixer choice from user
+     */
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		JButton buttonPressed = (JButton)e.getSource(); 
+		buttonPressed.setVisible(true);
+		mixerChoice = Integer.parseInt(buttonPressed.getText().substring(0,1));
+		output.recorder.setMixerChoice(mixerChoice);
+		label1.setText(buttonPressed.getText() + " selected. Ready to record.");
+		
+		
+	}
 
 # Beneath the surface
 ## Recording sound
