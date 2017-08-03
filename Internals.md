@@ -100,5 +100,5 @@ The button array calls information from the SoundRecordingUtil class to determin
 ## Recording sound
 
 ## Analyzing frequencies
-
+The data coming into the computer from the guitar are stored in a byte array. This first byte array acts as a buffer; the data in the buffer are analyzed and new audio data overwrites the buffer. The data from that array are written into 12 arrays. 
 ## Displaying threads on the UI
