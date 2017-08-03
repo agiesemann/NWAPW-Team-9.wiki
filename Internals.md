@@ -45,6 +45,15 @@ Image prompts are randomly displayed by placing all possible images within an Im
 ## Layout managers
 BorderLayout was utilized for most of the BGA interface. Panels in the east, west, south, and center hold UI components. For the center panel, BoxLayout was used to arrange the labels in a vertical alignment. An invisible box was placed between the two labels to provide spacing. 
 
+    outputPanel.setLayout(new BoxLayout(outputPanel, BoxLayout.Y_AXIS));
+        outputPanel.setBorder(new EmptyBorder(10,10,10,10));
+        outputPanel.add(label1);
+        Dimension minSize = new Dimension(5, 10);
+        Dimension prefSize = new Dimension(5, 10);
+        Dimension maxSize = new Dimension(Short.MAX_VALUE, 10);
+        outputPanel.add(new Box.Filler(minSize, prefSize, maxSize));
+        outputPanel.add(label2);
+
 ## Buttons and ActionListeners 
 In order to make the application interactive, ActionListeners were implemented for each button. When a button is clicked, the button's ActionListener is called. Within the ActionListener, methods to perform actions are called. For this reason, the ActionListeners serve as the backbone of the application. 
 An example of ActionListeners utilized with the Help button
