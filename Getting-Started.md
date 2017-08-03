@@ -8,7 +8,7 @@ There is currently no downloads available for BGA.
 
 ## Launching
 
-BGA has been tested and run in the Eclipse IDE. 
+BGA has been tested and ran in the Eclipse IDE. 
 
 ## Recording your first sound
 
