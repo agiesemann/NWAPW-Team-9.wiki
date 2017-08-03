@@ -41,6 +41,26 @@ Image prompts are randomly displayed by placing all possible images within an Im
 			promptImage = note[noteIndex];
 			
  		return promptImage;
+### Timed images
+The image note prompts on screen are not only displayed at random but also switch at 3 second intervals. In order to do this, an ImageTimer class was extended to the thread and called by the startActionListener. The thread continually slept for 3 seconds and then proceeded to generate and display the random image. 
+    
+    class ImageTimer extends Thread {
+	    public void run() {
+	       while (true) {
+	           try {
+	               Thread.sleep(3000);
+	           }
+	           catch (InterruptedException e) {
+	           }
+	       	Prompt imageOutput = new Prompt();
+			ImageIcon icon = imageOutput.ImagePrompt();
+			imageLabel.setVisible(true);
+			imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+			imageLabel.setVerticalAlignment(SwingConstants.CENTER);
+			imageLabel.setIcon(icon);
+	       }
+	    }
+	}
 
 ## Layout managers
 BorderLayout was utilized for most of the BGA interface. Panels in the east, west, south, and center hold UI components. For the center panel, BoxLayout was used to arrange the labels in a vertical alignment. An invisible box was placed between the two labels to provide spacing. 
