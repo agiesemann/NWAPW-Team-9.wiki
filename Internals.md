@@ -6,7 +6,7 @@ Interested in seeing how BGA actually works? Here's a peek.
 The splash screen, provides a nice opener for the application while it is being launched. To build the splash screen, two classes were created: one to build the screen (SplashScreen), and one to initialize and destroy it after the app interface was completely loaded (SplashScreenMain). 
 
 The progress bar was created using the JProgressBar component of the javax.swing package. 
-     public void setProgress(int progress)
+    public void setProgress(int progress)
   {
     final int theProgress = progress;
     SwingUtilities.invokeLater(new Runnable() {
@@ -17,7 +17,7 @@ The progress bar was created using the JProgressBar component of the javax.swing
   }
 To initialize the splash screen, the SplashScreenMain class is called from the main method of the AppInterface class with a try-catch method.
        
-    	    try {
+    try {
     	      UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
     	    }
     	    catch (Exception e) {
