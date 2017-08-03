@@ -48,6 +48,7 @@ BorderLayout was utilized for most of the BGA interface. Panels in the east, wes
 ## Buttons and ActionListeners 
 In order to make the application interactive, ActionListeners were implemented for each button. When a button is clicked, the button's ActionListener is called. Within the ActionListener, methods to perform actions are called. For this reason, the ActionListeners serve as the backbone of the application. 
 An example of ActionListeners utilized with the Help button
+   
     class HelpListener implements ActionListener{
         public void actionPerformed(ActionEvent event){
         	// call Help method
