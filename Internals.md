@@ -47,6 +47,10 @@ BorderLayout was utilized for most of the BGA interface. Panels in the east, wes
 
 ## Buttons and ActionListeners 
 In order to make the application interactive, ActionListeners were implemented for each button. When a button is clicked, the button's ActionListener is called. Within the ActionListener, methods to perform actions are called. For this reason, the ActionListeners serve as the backbone of the application. 
+An example of ActionListeners utilized with the Help button
+    class HelpListener implements ActionListener{
+        public void actionPerformed(ActionEvent event){
+        	// call Help method
 ### The Mixer buttons
 The mixer buttons are created differently because they must be generated to correspond with whatever mixers the current operating system has. To create the mixer buttons the following code was used: 
 
