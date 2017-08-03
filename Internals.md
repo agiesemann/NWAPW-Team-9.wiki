@@ -33,6 +33,13 @@ Images are displayed by assigned them to an ImageIcon object which is part of th
 ### Generating random images
 Image prompts are randomly displayed by placing all possible images within an ImageIcon array. java.util.Random is then used to select a random image to display. 
 
+    ImageIcon[] note ={eImage, aImage, dImage, gImage, bImage};
+			
+			int noteIndex = rand.nextInt(note.length);
+			promptImage = note[noteIndex];
+			
+ 		return promptImage;
+
 ## Layout managers
 BorderLayout was utilized for most of the BGA interface. Panels in the east, west, south, and center hold UI components. For the center panel, BoxLayout was used to arrange the labels in a vertical alignment. An invisible box was placed between the two labels to provide spacing. 
 
