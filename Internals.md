@@ -71,7 +71,7 @@ The mixer buttons are created differently because they must be generated to corr
 		}
 		// add mixer buttons to frame
 		frame.getContentPane().add(BorderLayout.WEST, center);
-
+Using data collected from 
 
 # Beneath the surface
 ## Recording sound
