@@ -4,7 +4,7 @@ This documentation will help you get started with the Beginning Guitar app (BGA)
 
 ## Installation
 
-There is currently no downloads available for BGA.
+There are currently no downloads available for BGA.
 
 ## Launching
 
