@@ -16,8 +16,29 @@ Images are displayed by assigned them to an ImageIcon object which is part of th
 Image prompts are randomly displayed by placing all possible images within an ImageIcon array. java.util.Random is then used to select a random image to display. 
 
 ## Layout managers
+BorderLayout was utilized for most of the BGA interface. Panels in the east, west, south, and center hold UI components. For the center panel, BoxLayout was used to arrange the labels in a vertical alignment. An invisible box was placed between the two labels to provide spacing. 
 
-## Buttons and action listeners 
+## Buttons and ActionListeners 
+In order to make the application interactive, ActionListeners were implemented for each button. When a button is clicked, the button's ActionListener is called. Within the ActionListener, methods to perform actions are called. For this reason, the ActionListeners serve as the backbone of the application. 
+### The Mixer buttons
+The mixer buttons are created differently because they must be generated to correspond with whatever mixers the current operating system has. To create the mixer buttons the following code was used: 
+
+    Container center = new Container();
+        
+        // create mixer buttons
+        Mixer.Info[] mixerInfo = AudioSystem.getMixerInfo();
+		center.setLayout(new GridLayout(mixerInfo.length+1, 1));
+		JButton[] buttons = new JButton[mixerInfo.length];
+		for (int i = 0; i < mixerInfo.length; i++) {
+			buttons[i] = new JButton(i + ". "+mixerInfo[i]);
+			center.add(buttons[i]);
+			buttons[i].addActionListener(this);
+			
+			System.out.println(i + ". " + mixerInfo[i]);
+		
+		}
+		// add mixer buttons to frame
+		frame.getContentPane().add(BorderLayout.WEST, center);
 
 
 # Beneath the surface
