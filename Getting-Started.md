@@ -1,21 +1,21 @@
-# Getting Started with Beginning Guitar 
+# Getting Started with Resonance 
 
-This documentation will help you get started with the Beginning Guitar app (BGA). We'll show you how to use the app to hopefully become a better guitar player! 
+This documentation will help you get started with the Resonance. We'll show you how to use the app to hopefully become a better guitar player! 
 
 ## Installation
 
-There are currently no downloads available for BGA.
+There are currently no downloads available for Resonance.
 
 ## Launching
 
-BGA has been tested and ran in the Eclipse IDE. 
+Resonance has been tested and ran in the Eclipse IDE. 
 
 ## Recording your first sound
 
-In order to correctly identify the note played, BGA requires that you choose a mixer from the preinstalled mixers on your system. The list of mixer choices will automatically be displayed as buttons upon running the app.
+In order to correctly identify the note played, Resonance requires that you choose a mixer from the preinstalled mixers on your system. The list of mixer choices will automatically be displayed as buttons upon running the app.
 
 ### Selecting start
-After clicking the start button, a image of a note prompt should appear onscreen. Begin playing the prompted note now. As you play the note, BGA will identify the audio input and display it onscreen. You can then compare the note that you have played to the requested note. Click stop to end note comparison.
+After clicking the start button, a image of a note prompt should appear onscreen. Begin playing the prompted note now. As you play the note, Resonance will identify the audio input and display it onscreen. You can then compare the note that you have played to the requested note. Click stop to end note comparison.
 
 Clicking start again will generate another random note prompt. Remember to choose a mixer each time before you begin recording!
 
