@@ -1,5 +1,5 @@
 # Introduction
-Interested in seeing how BGA actually works? Here's a peek.
+Interested in seeing how Resonance actually works? Here's a peek.
 
 # GUI
 ## Splash screen
@@ -27,7 +27,7 @@ To initialize the splash screen, the SplashScreenMain class is called from the m
 
 ## Images
 ### Importing images
-Images are imported by placing the images directly in the BGA project folder. 
+Images are imported by placing the images directly in the Resonance project folder. 
 ### Displaying images
 Images are displayed by assigned them to an ImageIcon object which is part of the javax.swing package. The image object is then assigned to a label and then displayed on a panel. 
 
