@@ -63,12 +63,19 @@ The image note prompts on screen are not only displayed at random but also switc
 	}
 
 ## Layout managers
-BorderLayout was utilized for most of the Resonance interface. Panels in the east, west, south, and center hold UI components. For the center panel, BoxLayout was used to arrange the labels in a vertical alignment. An invisible box was placed between the two labels to provide spacing. 
+BorderLayout and GridLayout were both utilized for most of the Resonance interface. Panels in the east, west, south, and center hold UI components and were arranged using BorderLayout. Components in the center and east panels were arranged using Grid Layout. 
 
-    outputPanel.setLayout(new BoxLayout(outputPanel, BoxLayout.Y_AXIS));
-        outputPanel.setBorder(new EmptyBorder(10,10,10,10));
-        outputPanel.add(label1);
-        outputPanel.add(label2);
+*GridLayout in use*
+
+        imagePanel.setLayout(new GridLayout(2,1));
+        imagePanel.add(imageLabel);
+        imagePanel.add(label1);
+*BorderLayout in use*
+
+        frame.getContentPane().add(BorderLayout.NORTH, utilPanel);
+        frame.getContentPane().add(BorderLayout.CENTER, imagePanel);
+        frame.getContentPane().add(BorderLayout.EAST, eastPanel);
+        frame.add(new JSeparator(), BorderLayout.SOUTH);
 
 ## Buttons and ActionListeners 
 In order to make the application interactive, ActionListeners were implemented for each button. When a button is clicked, the button's ActionListener is called. Within the ActionListener, methods to perform actions are called. For this reason, the ActionListeners serve as the backbone of the application. 
@@ -77,25 +84,20 @@ An example of ActionListeners utilized with the Help button
     class HelpListener implements ActionListener{
         public void actionPerformed(ActionEvent event){
         	// call Help method
-### The Mixer buttons
-The mixer buttons are created differently because they must be generated to correspond with whatever mixers the current operating system has. To create the mixer buttons the following code was used: 
+### The Mixer Menu
+The mixer radio buttons are created differently because they must be generated to correspond with whatever mixers the current operating system has. To create the mixer buttons the following code was used: 
 
-    Container center = new Container();
-        
-        // create mixer buttons
-        Mixer.Info[] mixerInfo = AudioSystem.getMixerInfo();
-		center.setLayout(new GridLayout(mixerInfo.length+1, 1));
-		JButton[] buttons = new JButton[mixerInfo.length];
-		for (int i = 0; i < mixerInfo.length; i++) {
-			buttons[i] = new JButton(i + ". "+mixerInfo[i]);
-			center.add(buttons[i]);
-			buttons[i].addActionListener(this);
-			
-			System.out.println(i + ". " + mixerInfo[i]);
-		
-		}
-		// add mixer buttons to frame
-		frame.getContentPane().add(BorderLayout.WEST, center);
+    ButtonGroup group = new ButtonGroup();
+        JRadioButtonMenuItem []buttons = new JRadioButtonMenuItem[mixerInfo.length];
+        for (int i = 0; i < mixerInfo.length; i++) {
+        		buttons[i] = new JRadioButtonMenuItem(i + ". " + mixerInfo[i]);
+        		group.add(buttons[i]);
+        		buttons[i].setSelected(true);
+        		buttons[i].setMnemonic(KeyEvent.VK_M); //mixer
+        		
+        		buttons[i].addActionListener(this);
+        		menu.add(buttons[i]);
+        }
 The button array calls information from the SoundRecordingUtil class to determine the amount of mixers an operating system has and their respective names. The ActionListener for the button array overrides the method declaration in a supertype. It determines the button source and then passes this value over to any other methods called within the listener. 
 
     /**
@@ -103,14 +105,36 @@ The button array calls information from the SoundRecordingUtil class to determin
      */
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		JButton buttonPressed = (JButton)e.getSource(); 
-		buttonPressed.setVisible(true);
-		mixerChoice = Integer.parseInt(buttonPressed.getText().substring(0,1));
-		output.recorder.setMixerChoice(mixerChoice);
-		label1.setText(buttonPressed.getText() + " selected. Ready to record.");
-		
-		
+		//JButton buttonPressed = (JButton)e.getSource(); 
+				JRadioButtonMenuItem buttonPressed = (JRadioButtonMenuItem)e.getSource();
+				buttonPressed.setVisible(true);
+				if (!busy) {
+					mixerChoice = Integer.parseInt(buttonPressed.getText().substring(0,1));
+						if (mixerTester.testMixer(AudioSystem.getMixer(mixerInfo[mixerChoice])))
+							label1.setText("Mixer not supported. Select a different mixer");
+						else
+							label1.setText(buttonPressed.getText() + " selected. Ready to record.");
+					
+				}
+				else
+					label1.setText("Busy");
 	}
+
+### Scroll Pane
+As the list of instructions for the app grew, a scrolling label was needed to maintain component spacing. This was created using the following code: 
+
+    JScrollPane helpScrollPane = new JScrollPane(helpLabel);
+                helpScrollPane.setVerticalScrollBarPolicy(
+                                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+                helpScrollPane.setPreferredSize(new Dimension(250, 250));
+                helpScrollPane.setPreferredSize(new Dimension(250, 250));
+                helpScrollPane.setBorder(
+                    BorderFactory.createCompoundBorder(
+                        BorderFactory.createCompoundBorder(
+                                        BorderFactory.createTitledBorder("Welcome to Resonance"),
+                                        BorderFactory.createEmptyBorder(5,5,5,5)),
+                        helpScrollPane.getBorder()));
+A ScrollPane was initialized with the helpLabel inside. The helpLabel's text was called using a method that could be easily changed whenever developments were needed. After that, the pane's dimensions were set, a scroll bar and a border was created. Finally the entire pane was added a panel. 
 
 # Beneath the surface
 ## Recording sound
