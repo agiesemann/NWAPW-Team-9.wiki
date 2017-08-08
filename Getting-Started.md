@@ -31,5 +31,4 @@ The help panel can also be selected at any time during application runtime. It p
 ### Waveform Display
 The waveform display is located in the upper right corner of the interface and provides a visual depiction of the audio input received by the application. 
 
-Have fun!
 
