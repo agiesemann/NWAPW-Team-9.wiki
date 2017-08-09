@@ -138,11 +138,114 @@ A ScrollPane was initialized with the helpLabel inside. The helpLabel's text was
 
 # Beneath the surface
 ## Recording sound
+Due to the limited amount of time available to develop Resonance, a pre-written Sound Recording Utility was modified for use. Input was taken from the computer's mixer from the guitar and stored in a byte array through the ByteArrayOutputStream. A sample was taken at the rate of 44100 samples a second. The basic record method is as follows: 
 
+     public void start() throws LineUnavailableException {
+        format = getAudioFormat();
+        DataLine.Info info = new DataLine.Info(TargetDataLine.class, format);
+        
+		
+		Mixer.Info[] mixerInfo = AudioSystem.getMixerInfo();
+		
+		Mixer mixer = AudioSystem.getMixer(mixerInfo[mixNum]);
+
+        audioLine = (TargetDataLine)mixer.getLine(info);
+        
+		//}
+        try {
+        	audioLine.open(format);
+        } catch (LineUnavailableException ex) {
+        	ex.printStackTrace();
+        }
+        audioLine.start();
+ 
+        byte[] buffer = new byte[BUFFER_SIZE];
+        int bytesRead = 0;
+ 
+        recordBytes = new ByteArrayOutputStream();
+        isRunning = true;
+
+        while (isRunning) {
+            bytesRead = audioLine.read(buffer, 0, buffer.length);
+            recordBytes.write(buffer, 0, bytesRead);
+			NoteID note = new NoteID();
+			int max = 0;
+			for (int i = 0; i < buffer.length; i++) {
+				max = Math.max(buffer[i], max);
+				output[i] = buffer[i];
+			}
+			if (max > 5) {
+				//System.out.println(note.noteID(buffer) + " ");
+				currentNote = note.noteID(buffer);
+			}
+        }
+    }
 ## Analyzing frequencies
 The data coming into the computer from the guitar are stored in a byte array. This first byte array acts as a buffer; the data in the buffer are analyzed and new audio data overwrites the buffer. The data from that array are written into 12 arrays. Each of these arrays represents a frequency that corresponds with a note. The buffer array is much longer than the frequency arrays, so each frequency array is filled (but not overwritten) multiple times before the buffer array is empty. If the data from the buffer array are at the same frequency as the frequency array that it is writing into, then the peaks and troughs of the buffer array will add to the same indexes in that frequency array every time. This will result in a large difference between the minimum and maximum values in the frequency array. When the data in the buffer array are at a different frequency, the peaks and troughs will add to different places in the frequency array, resulting in insignificant maximum and minimum values. Whichever frequency array of the 12 has the greatest difference between its minimum and maximum values determines which note is being played. 
+
+*Determining min and max values from array in order to determine noteID*
+    
+    public int fillAndMaxMinDiff(byte[] a, byte[] b) {
+		int max = a[0];
+		int min = a[0];
+		int x = 0;
+		for(int i = 0; i < b.length; i++) {
+			if (x >= a.length)
+				x = 0;
+			a[x] += b[i];
+			x++;
+		}
+		
+		for (int i = 0; i < a.length; i++) {
+			max = Math.max(a[i], max);
+			min = Math.min(a[i], min);
+		}
+		return max-min;
+	}
+
+## Threads
 ### Image Prompts
+Image prompts were displayed on 3 second intervals using threads. The Thread.sleep method controlled the timing of the images. The following code was used to generate images onscreen: 
+
+    class ImageTimer extends Thread {
+    	boolean keepGoing = true;
+    	ImageIcon icon;
+	    public void run() {
+	    	while (keepGoing) {
+	           
+	    		Prompt imageOutput = new Prompt();
+	    		icon = imageOutput.ImagePrompt();
+	    		imageLabel.setVisible(true);
+	    		imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+	    		imageLabel.setVerticalAlignment(SwingConstants.CENTER);
+	    		imageLabel.setIcon(icon);
+	    		try {
+	    			Thread.sleep(3000); // 3 seconds
+	    		}
+	    		catch (InterruptedException e) {
+	    		}
+	    	}
+	    }
+	}
+
 ### User Feedback
+User feedback is displayed in real time using a thread that depends on both the audio recording thread and the noteID class. The input is received and analyzed by the noteID utility against the prompted note. The accuracy of the played note is then displayed to the user as follows: 
+
+    Thread noteIDOutput = new Thread(new Runnable() {
+        			public void run() {
+        				//System.out.println(continueOutput);
+        				while (continueOutput) {
+        					try {
+        						if (noteIDUtil.currentNote.equalsIgnoreCase(timer.icon.toString().substring(timer.icon.toString().length()-5, timer.icon.toString().length()-4)) || noteIDUtil.currentNote.equalsIgnoreCase(timer.icon.toString().substring(timer.icon.toString().length()-6, timer.icon.toString().length()-4)))
+        							label1.setText("Note Detected: " + noteIDUtil.currentNote + "CORRECT");
+        						else
+        							label1.setText("Note Detected: " + noteIDUtil.currentNote + " INCORRECT");
+        					} catch (NullPointerException ex) {
+        						ex.printStackTrace();
+        					}
+        				}
+        			}
+        		});
 ### Waveform Display
 The waveform is drawn from the byte array to which all incoming audio data is written. This for loop draws the data by moving along the x axis and drawing an oval at each spot on that axis. The y position of that oval is determined by adding the value at the corresponding index to the halfway line of the panel.
 
