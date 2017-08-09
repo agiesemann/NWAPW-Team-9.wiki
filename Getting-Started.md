@@ -21,7 +21,7 @@ In order to correctly identify the note played, Resonance requires that you choo
 ### Selecting Start Note Recognition
 After clicking the start button, an image of a note prompt should appear onscreen. Begin playing the prompted note now. As you play the note, Resonance will identify the audio input and display it onscreen. You can then compare the accuracy of the the note that you have played to the requested note. A new note prompt will be generated every 3 seconds. Click stop to end note comparison.
 
-![](https://github.com/agiesemann/NWAPW-Team-9/blob/master/MixerSelection.png)
+![](https://github.com/agiesemann/NWAPW-Team-9/blob/master/NoteRecognition.png)
 
 ### Selecting Start Fretboard Practice
 After clicking the start button, an image fret prompt should appear onscreen. Begin playing the prompted fret now. As you play the note, Resonance will identify the audio input and display it onscreen. You can then compare the accuracy of the fret played to that of the requested fret. A new fret prompt will be generated every 3 seconds. Click stop to end fret comparison. 
