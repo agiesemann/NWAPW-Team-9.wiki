@@ -144,3 +144,6 @@ The data coming into the computer from the guitar are stored in a byte array. Th
 ### Image Prompts
 ### User Feedback
 ### Waveform Display
+      for (int x = 0; x < waveformLabel.getWidth(); x++) {
+          g.fillOval(x, waveformLabel.getHeight()/2 + wavBytes[x], 5, 5);
+      }
