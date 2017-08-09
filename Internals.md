@@ -141,4 +141,6 @@ A ScrollPane was initialized with the helpLabel inside. The helpLabel's text was
 
 ## Analyzing frequencies
 The data coming into the computer from the guitar are stored in a byte array. This first byte array acts as a buffer; the data in the buffer are analyzed and new audio data overwrites the buffer. The data from that array are written into 12 arrays. Each of these arrays represents a frequency that corresponds with a note. The buffer array is much longer than the frequency arrays, so each frequency array is filled (but not overwritten) multiple times before the buffer array is empty. If the data from the buffer array are at the same frequency as the frequency array that it is writing into, then the peaks and troughs of the buffer array will add to the same indexes in that frequency array every time. This will result in a large difference between the minimum and maximum values in the frequency array. When the data in the buffer array are at a different frequency, the peaks and troughs will add to different places in the frequency array, resulting in insignificant maximum and minimum values. Whichever frequency array of the 12 has the greatest difference between its minimum and maximum values determines which note is being played. 
-## Displaying threads on the UI
+### Image Prompts
+### User Feedback
+### Waveform Display
