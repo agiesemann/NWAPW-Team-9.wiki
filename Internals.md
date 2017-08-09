@@ -144,6 +144,8 @@ The data coming into the computer from the guitar are stored in a byte array. Th
 ### Image Prompts
 ### User Feedback
 ### Waveform Display
+The waveform is drawn from the byte array to which all incoming audio data is written. This for loop draws the data by moving along the x axis and drawing an oval at each spot on that axis. The y position of that oval is determined by adding the value at the corresponding index to the halfway line of the panel.
+
       for (int x = 0; x < waveformLabel.getWidth(); x++) {
           g.fillOval(x, waveformLabel.getHeight()/2 + wavBytes[x], 5, 5);
       }
